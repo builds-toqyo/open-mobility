@@ -1,0 +1,72 @@
+syntax = "proto3";
+
+package fare;
+
+option go_package = "github.com/builds-toqyo/open-mobility/proto/fare";
+
+service FareService {
+  rpc CalculateFare(CalculateFareRequest) returns (CalculateFareResponse);
+  rpc GetTariffMatrix(GetTariffMatrixRequest) returns (GetTariffMatrixResponse);
+  rpc UpdateTariffMatrix(UpdateTariffMatrixRequest) returns (UpdateTariffMatrixResponse);
+}
+
+message CalculateFareRequest {
+  double pickup_latitude = 1;
+  double pickup_longitude = 2;
+  double dropoff_latitude = 3;
+  double dropoff_longitude = 4;
+  string vehicle_class = 5;
+  int64 request_time = 6;
+  double distance_km = 7;
+  int64 duration_seconds = 8;
+}
+
+message CalculateFareResponse {
+  double base_fare = 1;
+  double distance_fare = 2;
+  double time_fare = 3;
+  double surge_multiplier = 4;
+  double zone_surcharge = 5;
+  double tip_amount = 6;
+  double total_fare = 7;
+  string currency = 8;
+}
+
+message GetTariffMatrixRequest {
+  string city_id = 1;
+  string vehicle_class = 2;
+}
+
+message GetTariffMatrixResponse {
+  TariffEntry tariff = 1;
+}
+
+message UpdateTariffMatrixRequest {
+  string city_id = 1;
+  string vehicle_class = 2;
+  TariffEntry tariff = 3;
+}
+
+message UpdateTariffMatrixResponse {
+  bool success = 1;
+  string message = 2;
+}
+
+message TariffEntry {
+  string city_id = 1;
+  string vehicle_class = 2;
+  double base_fare = 3;
+  double per_km_rate = 4;
+  double per_minute_rate = 5;
+  double minimum_fare = 6;
+  double night_surcharge = 7;
+  double peak_hour_surcharge = 8;
+  repeated SurgePeriod surge_periods = 9;
+}
+
+message SurgePeriod {
+  string day_of_week = 1;
+  string start_time = 2;
+  string end_time = 3;
+  double multiplier = 4;
+}

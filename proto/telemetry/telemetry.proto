@@ -1,0 +1,35 @@
+syntax = "proto3";
+
+package telemetry;
+
+option go_package = "github.com/builds-toqyo/open-mobility/proto/telemetry";
+
+service TelemetryService {
+  rpc StreamLocation(stream LocationUpdate) returns (LocationResponse);
+  rpc GetDriverLocation(DriverLocationRequest) returns (DriverLocationResponse);
+}
+
+message LocationUpdate {
+  string driver_id = 1;
+  double latitude = 2;
+  double longitude = 3;
+  double accuracy = 4;
+  double heading = 5;
+  double speed = 6;
+  int64 timestamp = 7;
+}
+
+message LocationResponse {
+  bool received = 1;
+  string message = 2;
+}
+
+message DriverLocationRequest {
+  string driver_id = 1;
+}
+
+message DriverLocationResponse {
+  double latitude = 1;
+  double longitude = 2;
+  int64 timestamp = 3;
+}

@@ -1,0 +1,77 @@
+syntax = "proto3";
+
+package ride;
+
+option go_package = "github.com/builds-toqyo/open-mobility/proto/ride";
+
+service RideService {
+  rpc CreateRide(CreateRideRequest) returns (CreateRideResponse);
+  rpc UpdateRideStatus(UpdateRideStatusRequest) returns (UpdateRideStatusResponse);
+  rpc GetRide(GetRideRequest) returns (GetRideResponse);
+  rpc ListActiveRides(ListActiveRidesRequest) returns (ListActiveRidesResponse);
+}
+
+enum RideStatus {
+  RIDE_STATUS_UNKNOWN = 0;
+  RIDE_STATUS_SEARCHING = 1;
+  RIDE_STATUS_OFFERED = 2;
+  RIDE_STATUS_CONFIRMED = 3;
+  RIDE_STATUS_EN_ROUTE = 4;
+  RIDE_STATUS_IN_TRIP = 5;
+  RIDE_STATUS_COMPLETED = 6;
+  RIDE_STATUS_CANCELLED = 7;
+  RIDE_STATUS_SETTLED = 8;
+}
+
+message CreateRideRequest {
+  string rider_id = 1;
+  double pickup_latitude = 2;
+  double pickup_longitude = 3;
+  double dropoff_latitude = 4;
+  double dropoff_longitude = 5;
+  string vehicle_class = 6;
+  double estimated_fare = 7;
+}
+
+message CreateRideResponse {
+  string ride_id = 1;
+  RideStatus status = 2;
+  string message = 3;
+}
+
+message UpdateRideStatusRequest {
+  string ride_id = 1;
+  RideStatus status = 2;
+  string driver_id = 3;
+}
+
+message UpdateRideStatusResponse {
+  bool success = 1;
+  string message = 2;
+}
+
+message GetRideRequest {
+  string ride_id = 1;
+}
+
+message GetRideResponse {
+  string ride_id = 1;
+  string rider_id = 2;
+  string driver_id = 3;
+  RideStatus status = 4;
+  double pickup_latitude = 5;
+  double pickup_longitude = 6;
+  double dropoff_latitude = 7;
+  double dropoff_longitude = 8;
+  double fare = 9;
+  int64 created_at = 10;
+  int64 updated_at = 11;
+}
+
+message ListActiveRidesRequest {
+  string driver_id = 1;
+}
+
+message ListActiveRidesResponse {
+  repeated GetRideResponse rides = 1;
+}
